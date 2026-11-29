@@ -21,6 +21,20 @@
   if (S.lastUpdated) each("[data-updated]", function (el) { el.textContent = S.lastUpdated; });
   document.title = document.title.replace(/noedu/gi, name);
 
+  var F = S.founder || {};
+  if (F.name) {
+    each("[data-founder]", function (el) {
+      el.textContent = "Run by ";
+      var who = document.createElement(F.url ? "a" : "span");
+      who.textContent = F.name;
+      who.className = "ink-1";
+      if (F.url) { who.href = F.url; who.className = "inline"; who.rel = "noopener"; }
+      el.appendChild(who);
+      if (F.note) el.appendChild(document.createTextNode(", " + F.note));
+      el.hidden = false;
+    });
+  }
+
   /* ---- Mobile menu ---- */
   var nav = document.querySelector(".nav");
   var btn = document.querySelector(".menu-btn");

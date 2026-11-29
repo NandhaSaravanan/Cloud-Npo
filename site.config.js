@@ -12,4 +12,12 @@ window.SITE = {
   github: "#",
   twitter: "#",
   lastUpdated: "November 2026",
+
+  // Who runs this. Leave name empty to hide the line.
+  // Shows as: "Run by <name>, <note>" in the sponsors section and footer.
+  founder: {
+    name: "",                   // e.g. "Your Name"
+    note: "",                   // e.g. "a high school ML researcher in <city>"
+    url: "",                    // e.g. LinkedIn or personal site
+  },
 };

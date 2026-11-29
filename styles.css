@@ -494,3 +494,5 @@ html { scrollbar-color: var(--bg-3) var(--bg); }
 .js .review:not(.is-approved) .approve { opacity: 0.35; }
 .approve { transition: opacity 300ms var(--ease); }
 .sponsor-head { margin-bottom: 32px; }
+.founder { font-size: 14px; color: var(--ink-2); }
+.founder[hidden] { display: none; }

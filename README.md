@@ -32,6 +32,7 @@ Every logo, wordmark, email link and the page title update from there. The HTML 
 
 - `applyUrl` in `site.config.js` (application form link)
 - GitHub and Twitter/X links in `site.config.js`
+- `founder` in `site.config.js` (the "Run by" line sponsors see; hidden while empty)
 - Partner logos in the sponsors section (currently "Open slot")
 - Impact numbers after Cohort 1
 - The example application in the hero (#0142) is illustrative
