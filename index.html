@@ -181,21 +181,24 @@
     <section class="section" id="how">
       <div class="wrap">
         <h2 class="h2">How it works. <span class="ink-2">From a repo to released credits.</span></h2>
-        <ol class="steps">
-          <li class="card step">
-            <span class="step-state mono">opened</span>
-            <h3 class="card-title">Apply</h3>
+        <ol class="log">
+          <li class="log-item">
+            <span class="log-dot" aria-hidden="true"></span>
+            <h3 class="log-title">Apply</h3>
             <p>Submit a one-page research proposal and a working prototype: a GitHub repo showing your training loop running on a free tier. We don't fund ideas on paper. We fund working code.</p>
+            <span class="log-state mono">opened</span>
           </li>
-          <li class="card step">
-            <span class="step-state mono">in review</span>
-            <h3 class="card-title">Get vetted</h3>
+          <li class="log-item">
+            <span class="log-dot" aria-hidden="true"></span>
+            <h3 class="log-title">Get vetted</h3>
             <p>Our technical review board of ML engineers and grad students audits your training script, hyperparameters and compute budget. If the pipeline is tight and the project is real, you're in.</p>
+            <span class="log-state mono">in review</span>
           </li>
-          <li class="card step step-go">
-            <span class="step-state mono"><span class="sdot sdot-pass" aria-hidden="true"></span>released</span>
-            <h3 class="card-title">Ship research</h3>
+          <li class="log-item log-go">
+            <span class="log-dot" aria-hidden="true"></span>
+            <h3 class="log-title">Ship research</h3>
             <p>Receive metered GPU credits with automatic idle shutoffs and hard spending caps, on an isolated sub-account instead of raw API keys. Publish your work and credit <span data-brand>noedu</span>.</p>
+            <span class="log-state mono">released</span>
           </li>
         </ol>
       </div>
@@ -291,6 +294,33 @@
           </li>
         </ol>
 
+        <div class="guard-grid">
+          <figure class="code" aria-label="Example guardrails file attached to a funded project">
+            <div class="code-bar">
+              <svg class="code-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+              <span class="mono">projects/0142/guardrails.yaml</span>
+              <span class="code-chip">example</span>
+            </div>
+<pre class="code-body mono"><code><span class="l"><i># attached before a single dollar is released</i></span>
+<span class="l"><b>project</b>: retinal-vit-64</span>
+<span class="l"></span>
+<span class="l"><b>account</b>:</span>
+<span class="l">  <b>type</b>: isolated_sub_account</span>
+<span class="l">  <b>raw_api_keys</b>: none        <i># never the master account</i></span>
+<span class="l"></span>
+<span class="l"><b>budget</b>:</span>
+<span class="l">  <b>tranche</b>: 1</span>
+<span class="l">  <b>released</b>: $25.00</span>
+<span class="l hl">  <b>hard_cap</b>: $25.00          <i># spend stops here</i></span>
+<span class="l">  <b>next_unlock</b>: $150         <i># reviewer sign-off</i></span>
+<span class="l"></span>
+<span class="l"><b>idle_shutdown</b>:</span>
+<span class="l hl">  <b>trigger</b>: low_gpu_utilization</span>
+<span class="l hl">  <b>after</b>: 30m</span>
+<span class="l"></span>
+<span class="l"><b>unlock_requires</b>: [clean_logs, validation_curves]</span>
+<span class="l"><b>proof_of_work</b>: [open_source_repo, acknowledgment]</span></code></pre>
+          </figure>
         <dl class="tile guards">
           <div class="guard">
             <dt>Prototype first</dt>
@@ -313,6 +343,7 @@
             <dd>Every funded project ships an open-source repo, a technical write-up or a preprint.</dd>
           </div>
         </dl>
+        </div>
       </div>
     </section>
 
