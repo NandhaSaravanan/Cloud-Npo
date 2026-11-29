@@ -50,6 +50,28 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
   }
 
+  /* ---- Card scrollers: paddles step one card, disable at the ends ---- */
+  each("[data-scroller]", function (sc) {
+    var track = sc.querySelector(".track");
+    var btns = sc.querySelectorAll(".paddle");
+    if (!track || !btns.length) return;
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      btns[0].disabled = track.scrollLeft <= 2;
+      btns[1].disabled = track.scrollLeft >= max;
+    }
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        var card = track.querySelector(".card");
+        var step = card ? card.getBoundingClientRect().width + 20 : track.clientWidth * 0.8;
+        track.scrollBy({ left: step * Number(b.getAttribute("data-dir")), behavior: "smooth" });
+      });
+    });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+
   /* ---- Hero review: checks resolve once, then the tranche releases ---- */
   var review = document.querySelector(".review");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
