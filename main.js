@@ -52,23 +52,6 @@
 
   var hasIO = "IntersectionObserver" in window;
 
-  /* ---- Credit squares: one square per $5 in each tranche ---- */
-  each(".cells", function (box) {
-    var n = parseInt(box.getAttribute("data-cells"), 10) || 0;
-    var frag = document.createDocumentFragment();
-    for (var i = 0; i < n; i++) {
-      var c = document.createElement("i");
-      c.style.setProperty("--n", String(i));
-      frag.appendChild(c);
-    }
-    box.appendChild(frag);
-    if (!hasIO) { box.classList.add("is-in"); return; }
-    var o = new IntersectionObserver(function (en) {
-      if (en[0].isIntersecting) { box.classList.add("is-in"); o.disconnect(); }
-    }, { threshold: 0.3 });
-    o.observe(box);
-  });
-
   /* ---- Contents rail: mark the current section, flip tone over the paper band ---- */
   var toc = document.querySelector(".toc");
   if (toc && hasIO) {
