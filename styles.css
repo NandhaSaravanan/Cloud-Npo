@@ -321,27 +321,15 @@ html { scrollbar-color: var(--tile-3) var(--bg); }
 .tag-blocked { color: var(--stop); }
 .tag-open { color: var(--go); }
 
-/* Card scroller */
-.scroller { position: relative; }
-.track {
-  display: flex; gap: 16px;
-  overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge);
-  padding: 4px var(--edge) 8px;
-  scrollbar-width: none;
-}
-.track::-webkit-scrollbar { display: none; }
-@media (min-width: 768px) { .track { gap: 20px; } }
+/* How it works: three steps, static */
+.steps { display: grid; gap: 16px; }
+@media (min-width: 900px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
 .card {
-  flex: 0 0 auto; width: min(82vw, 372px);
-  scroll-snap-align: start;
   display: flex; flex-direction: column; gap: 14px;
   background: var(--tile); border-radius: var(--r-tile);
   padding: 32px 28px;
-  min-height: 340px;
 }
-@media (min-width: 768px) { .card { padding: 36px 32px; } }
-.card > p:last-child { margin-top: auto; }
+@media (min-width: 900px) { .card { padding: 40px 36px; min-height: 360px; } .card > p:last-child { margin-top: auto; } }
 
 .step-state { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
 .step .card-title { font-size: clamp(32px, 3.4vw, 44px); letter-spacing: -0.035em; }
@@ -349,20 +337,16 @@ html { scrollbar-color: var(--tile-3) var(--bg); }
 .sdot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
 .sdot-pass { background: var(--go); }
 
-.guard { width: min(82vw, 340px); min-height: 320px; }
-.guard-k { font-size: 12.5px; color: var(--ink-3); }
-
-.paddles { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
-.paddle {
-  width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0;
-  display: grid; place-items: center; cursor: pointer;
-  background: var(--tile-2); color: var(--ink-1);
-  transition: background-color 200ms var(--ease), opacity 200ms var(--ease);
+/* Guardrails list */
+.guards { padding-top: 8px; padding-bottom: 8px; }
+.guard { display: grid; gap: 6px; padding: 22px 0; border-top: 1px solid var(--line); }
+.guard:first-child { border-top: 0; }
+.guard dt { color: var(--ink-1); font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+.guard dd { max-width: 40rem; }
+@media (min-width: 900px) {
+  .guards { padding: 16px 56px; }
+  .guard { grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr); gap: 48px; padding: 28px 0; }
 }
-.paddle:hover { background: var(--tile-3); }
-.paddle:disabled { opacity: 0.35; cursor: default; }
-.paddle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.no-js .paddles, html:not(.js) .paddles { display: none; }
 
 /* What you get */
 .tile-credits { display: flex; flex-direction: column; gap: 12px; min-height: 220px; }

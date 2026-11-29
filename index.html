@@ -181,9 +181,7 @@
     <section class="section" id="how">
       <div class="wrap">
         <h2 class="h2">How it works. <span class="ink-2">From a repo to released credits.</span></h2>
-      </div>
-      <div class="scroller" data-scroller>
-        <ol class="track">
+        <ol class="steps">
           <li class="card step">
             <span class="step-state mono">opened</span>
             <h3 class="card-title">Apply</h3>
@@ -292,40 +290,29 @@
             <span class="rung-gate">Unlocks on milestone sign-off</span>
           </li>
         </ol>
-      </div>
 
-      <div class="scroller" data-scroller>
-        <ul class="track">
-          <li class="card guard">
-            <p class="guard-k mono">gate</p>
-            <h3 class="card-title">Prototype first</h3>
-            <p>No credits without a working repo. Every applicant proves the pipeline runs cleanly on a free tier before receiving a dollar.</p>
-          </li>
-          <li class="card guard">
-            <p class="guard-k mono">$25 → $150 → $500+</p>
-            <h3 class="card-title">Tranche funding</h3>
-            <p>Credits release in milestones, unlocked only when a reviewer signs off on clean logs and validation curves.</p>
-          </li>
-          <li class="card guard">
-            <p class="guard-k mono">idle 30–60 min → kill</p>
-            <h3 class="card-title">Automated kill-switches</h3>
-            <p>Instances terminate on low GPU utilization. Hard dollar caps per project. No forgotten SSH sessions draining the pool.</p>
-          </li>
-          <li class="card guard">
-            <p class="guard-k mono">sub-account · ceiling</p>
-            <h3 class="card-title">No raw API keys</h3>
-            <p>Students get isolated sub-accounts with spending ceilings, never direct access to a master cloud account.</p>
-          </li>
-          <li class="card guard">
-            <p class="guard-k mono">repo · write-up · preprint</p>
-            <h3 class="card-title">Proof of work</h3>
-            <p>Every funded project ships an open-source repo, a technical write-up or a preprint.</p>
-          </li>
-        </ul>
-        <div class="wrap paddles">
-          <button class="paddle" type="button" data-dir="-1" aria-label="Previous guardrail"><svg aria-hidden="true"><use href="#chev-l"/></svg></button>
-          <button class="paddle" type="button" data-dir="1" aria-label="Next guardrail"><svg aria-hidden="true"><use href="#chev"/></svg></button>
-        </div>
+        <dl class="tile guards">
+          <div class="guard">
+            <dt>Prototype first</dt>
+            <dd>No credits without a working repo. Every applicant proves the pipeline runs cleanly on a free tier before receiving a dollar.</dd>
+          </div>
+          <div class="guard">
+            <dt>Tranche funding</dt>
+            <dd>Credits release in milestones, unlocked only when a reviewer signs off on clean logs and validation curves.</dd>
+          </div>
+          <div class="guard">
+            <dt>Automated kill-switches</dt>
+            <dd>Instances terminate after <span class="mono">30–60 min</span> of low GPU utilization. Hard dollar caps per project. No forgotten SSH sessions draining the pool.</dd>
+          </div>
+          <div class="guard">
+            <dt>No raw API keys</dt>
+            <dd>Students get isolated sub-accounts with spending ceilings, never direct access to a master cloud account.</dd>
+          </div>
+          <div class="guard">
+            <dt>Proof of work</dt>
+            <dd>Every funded project ships an open-source repo, a technical write-up or a preprint.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
