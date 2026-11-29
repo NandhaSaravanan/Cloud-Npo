@@ -50,6 +50,51 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
   }
 
+  var hasIO = "IntersectionObserver" in window;
+
+  /* ---- Credit squares: one square per $5 in each tranche ---- */
+  each(".cells", function (box) {
+    var n = parseInt(box.getAttribute("data-cells"), 10) || 0;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement("i");
+      c.style.setProperty("--n", String(i));
+      frag.appendChild(c);
+    }
+    box.appendChild(frag);
+    if (!hasIO) { box.classList.add("is-in"); return; }
+    var o = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { box.classList.add("is-in"); o.disconnect(); }
+    }, { threshold: 0.3 });
+    o.observe(box);
+  });
+
+  /* ---- Contents rail: mark the current section, flip tone over the paper band ---- */
+  var toc = document.querySelector(".toc");
+  if (toc && hasIO) {
+    var links = {};
+    each(".toc a", function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    var current = null;
+    var secIO = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        if (current) current.classList.remove("is-current");
+        current = links[e.target.id];
+        if (current) current.classList.add("is-current");
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    Object.keys(links).forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) secIO.observe(s);
+    });
+    var paper = document.querySelector(".paper");
+    if (paper) {
+      new IntersectionObserver(function (en) {
+        toc.classList.toggle("on-paper", en[0].isIntersecting);
+      }, { rootMargin: "-140px 0px -55% 0px" }).observe(paper);
+    }
+  }
+
   /* ---- Hero review: checks resolve once, then the tranche releases ---- */
   var review = document.querySelector(".review");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
