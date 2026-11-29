@@ -10,6 +10,7 @@
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 
   each("[data-brand]", function (el) { el.textContent = name; });
+  each("[data-wordmark]", function (el) { el.setAttribute("data-wordmark", name + "."); });
   each("[data-brand-title]", function (el) { el.textContent = titleCase; });
   if (S.email) {
     each("[data-email]", function (el) { el.textContent = S.email; });

@@ -491,8 +491,11 @@ html { scrollbar-color: var(--bg-3) var(--bg); }
   background: var(--bg-3); color: var(--ink-1); border: 1px solid var(--line-2);
 }
 .approve-time { font-size: 12px; color: var(--ink-3); }
-.js .review:not(.is-approved) .approve { opacity: 0.35; }
-.approve { transition: opacity 300ms var(--ease); }
+.js .review:not(.is-approved) .approve p,
+.js .review:not(.is-approved) .approve p .ink-1 { color: var(--ink-3); }
+.js .review:not(.is-approved) .approve-time { visibility: hidden; }
+.approve p, .approve p .ink-1 { transition: color 300ms var(--ease); }
 .sponsor-head { margin-bottom: 32px; }
 .founder { font-size: 14px; color: var(--ink-2); }
 .founder[hidden] { display: none; }
+.wordmark::before { content: attr(data-wordmark); }

@@ -5,3 +5,5 @@
 PRODUCT.md
 DESIGN.md
 CLAUDE.md
+*.report.html
+*.report.json
