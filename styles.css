@@ -203,17 +203,17 @@ html { scrollbar-color: var(--bg-4) var(--bg); }
 .hero-bg .b1 {
   width: max(620px, 80vw); height: max(620px, 80vw); max-width: 1100px; max-height: 1100px; left: -18%; top: -38%;
   background: radial-gradient(circle at center, rgba(98, 217, 138, 0.30), rgba(98, 217, 138, 0) 62%);
-  animation: drift-a 28s ease-in-out infinite alternate;
+  animation: drift-a 10s ease-in-out infinite alternate;
 }
 .hero-bg .b2 {
   width: max(560px, 70vw); height: max(560px, 70vw); max-width: 980px; max-height: 980px; right: -16%; top: -26%;
   background: radial-gradient(circle at center, rgba(240, 179, 78, 0.20), rgba(240, 179, 78, 0) 62%);
-  animation: drift-b 34s ease-in-out infinite alternate;
+  animation: drift-b 10s ease-in-out infinite alternate;
 }
 .hero-bg .b3 {
   width: max(680px, 90vw); height: max(680px, 90vw); max-width: 1300px; max-height: 1300px; left: 20%; top: 10%;
   background: radial-gradient(circle at center, rgba(46, 120, 110, 0.30), rgba(46, 120, 110, 0) 60%);
-  animation: drift-c 40s ease-in-out infinite alternate;
+  animation: drift-c 10s ease-in-out infinite alternate;
 }
 @keyframes drift-a { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(18vw, 10vh) scale(1.15); } 100% { transform: translate(6vw, 22vh) scale(0.95); } }
 @keyframes drift-b { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-22vw, 14vh) scale(0.9); } 100% { transform: translate(-8vw, -4vh) scale(1.12); } }
