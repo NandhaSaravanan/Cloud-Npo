@@ -10,7 +10,6 @@
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 
   each("[data-brand]", function (el) { el.textContent = name; });
-  each("[data-wordmark]", function (el) { el.setAttribute("data-wordmark", name + "."); });
   each("[data-brand-title]", function (el) { el.textContent = titleCase; });
   if (S.email) {
     each("[data-email]", function (el) { el.textContent = S.email; });
@@ -22,19 +21,24 @@
   if (S.lastUpdated) each("[data-updated]", function (el) { el.textContent = S.lastUpdated; });
   document.title = document.title.replace(/noedu/gi, name);
 
+  /* ---- Founder link: shown only once a URL is set in site.config.js ---- */
   var F = S.founder || {};
-  if (F.name) {
-    each("[data-founder]", function (el) {
-      el.textContent = "Run by ";
-      var who = document.createElement(F.url ? "a" : "span");
-      who.textContent = F.name;
-      who.className = "ink-1";
-      if (F.url) { who.href = F.url; who.className = "inline"; who.rel = "noopener"; }
-      el.appendChild(who);
-      if (F.note) el.appendChild(document.createTextNode(", " + F.note));
-      el.hidden = false;
-    });
-  }
+  each("[data-founder-link]", function (el) {
+    if (!F.url) return;
+    el.href = F.url;
+    el.rel = "noopener";
+    el.hidden = false;
+  });
+  each("[data-founder-name]", function (el) {
+    if (F.name) el.textContent = F.name;
+    if (F.url) { el.href = F.url; el.rel = "noopener"; }
+    else {
+      var span = document.createElement("span");
+      span.className = "ink-2";
+      span.textContent = el.textContent;
+      el.replaceWith(span);
+    }
+  });
 
   /* ---- Mobile menu ---- */
   var nav = document.querySelector(".nav");
@@ -49,72 +53,4 @@
     each(".nav-links a", function (a) { a.addEventListener("click", function () { setOpen(false); }); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
   }
-
-  var hasIO = "IntersectionObserver" in window;
-
-  /* ---- GPU die: 12 x 12 cores, the wave runs diagonally ---- */
-  each(".cores", function (box) {
-    var frag = document.createDocumentFragment();
-    for (var r = 0; r < 12; r++) for (var c = 0; c < 12; c++) {
-      var b = document.createElement("b");
-      b.style.setProperty("--d", String(r + c));
-      frag.appendChild(b);
-    }
-    box.appendChild(frag);
-  });
-
-  /* ---- Contents rail: mark the current section, flip tone over the paper band ---- */
-  var toc = document.querySelector(".toc");
-  if (toc && hasIO) {
-    var links = {};
-    each(".toc a", function (a) { links[a.getAttribute("href").slice(1)] = a; });
-    var current = null;
-    var secIO = new IntersectionObserver(function (en) {
-      en.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        if (current) current.classList.remove("is-current");
-        current = links[e.target.id];
-        if (current) current.classList.add("is-current");
-      });
-    }, { rootMargin: "-30% 0px -60% 0px" });
-    Object.keys(links).forEach(function (id) {
-      var s = document.getElementById(id);
-      if (s) secIO.observe(s);
-    });
-    var paper = document.querySelector(".paper");
-    if (paper) {
-      new IntersectionObserver(function (en) {
-        toc.classList.toggle("on-paper", en[0].isIntersecting);
-      }, { rootMargin: "-140px 0px -55% 0px" }).observe(paper);
-    }
-  }
-
-  /* ---- Hero review: checks resolve once, then the tranche releases ---- */
-  var review = document.querySelector(".review");
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!review || reduce) return;
-
-  var checks = review.querySelectorAll(".check");
-  review.classList.remove("is-done", "is-approved");
-  each(".review .check", function (c) { c.classList.remove("is-pass"); });
-
-  function play() {
-    var t = 300;
-    Array.prototype.forEach.call(checks, function (c) {
-      setTimeout(function () { c.classList.add("is-run"); }, t);
-      t += 480;
-      setTimeout(function () { c.classList.remove("is-run"); c.classList.add("is-pass"); }, t);
-      t += 100;
-    });
-    setTimeout(function () { review.classList.add("is-approved"); }, t + 200);
-    setTimeout(function () { review.classList.add("is-done"); }, t + 900);
-  }
-
-  if (!("IntersectionObserver" in window)) { play(); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { io.disconnect(); play(); }
-    });
-  }, { threshold: 0.6 });
-  io.observe(review.querySelector(".release"));
 })();

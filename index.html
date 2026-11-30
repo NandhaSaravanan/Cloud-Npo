@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>noedu. GPU compute for researchers without an institution</title>
-  <meta name="description" content="noedu brokers cloud GPU credits from providers like Modal, Runpod and AWS to vetted high school researchers running real ML training jobs. No .edu required.">
-  <meta name="theme-color" content="#0f100e">
+  <meta name="description" content="Donated cloud GPU credits for high school students whose training loop already runs on a free tier. No .edu address required.">
+  <meta name="theme-color" content="#0a0b0a">
   <meta property="og:title" content="noedu. GPU compute for researchers without an institution">
-  <meta property="og:description" content="Cloud GPU credits for high school researchers with working code. No .edu required.">
+  <meta property="og:description" content="Donated cloud GPU credits for high school researchers with working code. No .edu required.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.noedu.org/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f100e'/%3E%3Ccircle cx='22' cy='21' r='4' fill='%2362d98a'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0a'/%3E%3Ccircle cx='22' cy='21' r='4' fill='%234ade80'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400..600&family=Source+Sans+3:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="site.config.js"></script>
 </head>
@@ -22,21 +22,20 @@
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="tick" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   </svg>
 
   <header class="nav" id="top">
     <div class="nav-inner">
       <a class="logo" href="#top"><span data-brand>noedu</span><span class="logo-dot">.</span></a>
       <nav class="nav-links" id="nav-links" aria-label="Primary">
-        <a href="#how">How it works</a>
-        <a href="#researchers">For researchers</a>
-        <a href="#sponsors">For sponsors</a>
+        <a href="#gap">The gap</a>
+        <a href="#flow">From repo to research</a>
         <a href="#guardrails">Guardrails</a>
+        <a href="#sponsors">Sponsors</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-primary btn-sm" href="#apply">Apply</a>
+        <a class="btn btn-primary btn-sm" data-apply href="#apply">Apply</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
           <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
           <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -47,438 +46,277 @@
 
   <main id="main">
 
-    <!-- Hero -->
     <section class="hero">
       <div class="wrap">
-        <div class="hero-split">
-          <div class="hero-copy">
-            <p class="meta mono">
-              <span><span data-brand>noedu</span>/grants</span>
-              <span>cohort 1 · spring 2027</span>
-              <span>501(c)(3) fiscal-sponsored</span>
-            </p>
-            <h1 class="display">GPU compute for researchers <span class="ink-2">without an institution.</span></h1>
-            <p class="lede"><span data-brand>noedu</span> brokers cloud compute credits from providers like Modal, Runpod and AWS to vetted high school researchers running real ML training jobs. No .edu required.</p>
-            <div class="actions">
-              <a class="btn btn-primary" href="#apply">Apply for compute</a>
-              <a class="more" href="#sponsors">Become a sponsor<svg class="chev" aria-hidden="true"><use href="#chev"/></svg></a>
-            </div>
-            <p class="cta-note mono">working repo required · no .edu needed</p>
-          </div>
-
-          <div class="die" aria-hidden="true">
-            <div class="cores"></div>
-            <span class="die-label mono">shared GPU pool · illustrative</span>
-          </div>
-        </div>
-
-        <div class="hero-grid">
-          <div class="stage-copy">
-            <h2 class="stage-title">Funded like a pull request.</h2>
-            <p>Your repo runs through checks. A reviewer signs off. Credits release one tranche at a time, on an isolated sub-account.</p>
-            <a class="more" href="#how">See how it works<svg class="chev" aria-hidden="true"><use href="#chev"/></svg></a>
-          </div>
-          <div class="shot">
-            <div class="window" aria-label="Example: how an application moves from review to funded" role="group">
-              <div class="window-bar mono">
-                <span><span data-brand>noedu</span> / review / <span class="ink-1">#0142</span></span>
-                <span class="window-tag">example</span>
-              </div>
-              <div class="window-body">
-                <ul class="queue" aria-hidden="true">
-                  <li class="q is-active"><span class="q-id mono">#0142</span><span class="q-t">Retinal-scan ViT at 64px</span><span class="sd sd-go"></span></li>
-                  <li class="q"><span class="q-id mono">#0141</span><span class="q-t">Protein contact maps</span><span class="sd sd-wait"></span></li>
-                  <li class="q"><span class="q-id mono">#0139</span><span class="q-t">Low-resource ASR</span><span class="sd sd-wait"></span></li>
-                  <li class="q"><span class="q-id mono">#0137</span><span class="q-t">Tiny LM pruning</span><span class="sd"></span></li>
-                  <li class="q"><span class="q-id mono">#0134</span><span class="q-t">Crop disease detector</span><span class="sd sd-go"></span></li>
-                </ul>
-
-                <figure class="review is-done is-approved">
-                  <div class="review-head">
-                    <div class="review-title">
-                      <span class="mono muted">#0142</span>
-                      <span>Retinal-scan ViT at 64px</span>
-                    </div>
-                    <span class="state" data-state>
-                      <span class="state-pending">In review</span>
-                      <span class="state-done">Funded</span>
-                    </span>
-                  </div>
-                  <p class="review-meta">opened by <span class="ink-1">m.okafor</span> · grade 11 · repo + 1-page proposal</p>
-
-                  <ol class="checks">
-                    <li class="check is-pass">
-                      <span class="dot" aria-hidden="true"><svg><use href="#tick"/></svg></span>
-                      <span class="check-name">Prototype runs on a free tier</span>
-                      <span class="check-detail mono">colab T4 · 3 epochs</span>
-                      <span class="check-time mono">41m</span>
-                    </li>
-                    <li class="check is-pass">
-                      <span class="dot" aria-hidden="true"><svg><use href="#tick"/></svg></span>
-                      <span class="check-name">Training script audit</span>
-                      <span class="check-detail mono">amp on · no dataloader stalls</span>
-                      <span class="check-time mono">2d</span>
-                    </li>
-                    <li class="check is-pass">
-                      <span class="dot" aria-hidden="true"><svg><use href="#tick"/></svg></span>
-                      <span class="check-name">Compute budget</span>
-                      <span class="check-detail mono">18 GPU-h est. · A100</span>
-                      <span class="check-time mono">1d</span>
-                    </li>
-                    <li class="check is-pass">
-                      <span class="dot" aria-hidden="true"><svg><use href="#tick"/></svg></span>
-                      <span class="check-name">Guardrails attached</span>
-                      <span class="check-detail mono">idle kill 30m · cap $25</span>
-                      <span class="check-time mono">auto</span>
-                    </li>
-                  </ol>
-
-                  <div class="approve">
-                    <span class="avatar mono" aria-hidden="true">RB</span>
-                    <p><span class="ink-1">r.bhatt</span> approved · ML engineer</p>
-                    <span class="approve-time mono">3d</span>
-                  </div>
-
-                  <div class="release">
-                    <span class="release-mark" aria-hidden="true"><svg><use href="#tick"/></svg></span>
-                    <div>
-                      <p class="release-title">Tranche 1 released</p>
-                      <p class="release-detail mono">$25.00 · isolated sub-account · next unlock $150</p>
-                    </div>
-                  </div>
-                </figure>
-              </div>
-            </div>
-            <p class="caption">Example applications. Names and numbers are illustrative.</p>
-          </div>
-        </div>
+        <p class="hero-kicker mono">cohort 1 · spring 2027</p>
+        <h1 class="display">GPU compute for researchers <span class="ink-2">without an institution.</span></h1>
+        <p class="lede"><span data-brand>noedu</span> gives donated cloud GPU credits to high school students whose training loop already runs on a free tier. You don't need a .edu address.</p>
+        <a class="btn btn-primary" data-apply href="#apply">Apply with your repo<span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
 
-    <!-- Document body: sticky contents + sections -->
-    <div class="wrap doc">
-      <aside class="toc" aria-label="On this page">
-        <p class="toc-h mono">On this page</p>
-        <ol>
-          <li><a href="#problem">The .edu wall</a></li>
-          <li><a href="#how">How it works</a></li>
-          <li><a href="#researchers">What you get</a></li>
-          <li><a href="#sponsors">For sponsors</a></li>
-          <li><a href="#guardrails">Guardrails</a></li>
-          <li><a href="#impact">Impact</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#apply">Apply</a></li>
-        </ol>
+    <div class="wrap">
+
+      <section class="section" id="gap">
+        <h2 class="h2">Where a high schooler can get a GPU</h2>
+        <div class="prose">
+          <p>Colab's free tier drops idle sessions after 90 minutes and caps a runtime at 12 hours. Kaggle gives you about 30 GPU-hours a week. Both are enough to get a model training. Neither is enough to finish a paper.</p>
+          <p>NAIRR, university clusters and academic cloud grants all ask for a faculty sponsor or a .edu login.</p>
+        </div>
+
+        <div class="ledger" role="table" aria-label="Where high school researchers can get GPU compute">
+          <div class="lr lh mono" role="row">
+            <span role="columnheader">source</span>
+            <span role="columnheader">limit</span>
+            <span role="columnheader">gate</span>
+            <span role="columnheader">access</span>
+          </div>
+          <div class="lr" role="row">
+            <span role="cell" class="l-src">Google Colab</span>
+            <span role="cell" class="l-lim mono">90 min idle · 12 h max</span>
+            <span role="cell" class="l-gate mono">none</span>
+            <span role="cell" class="l-acc"><span class="tag tag-muted mono">prototype only</span></span>
+          </div>
+          <div class="lr" role="row">
+            <span role="cell" class="l-src">Kaggle</span>
+            <span role="cell" class="l-lim mono">~30 GPU-h / week</span>
+            <span role="cell" class="l-gate mono">phone verification</span>
+            <span role="cell" class="l-acc"><span class="tag tag-muted mono">prototype only</span></span>
+          </div>
+          <div class="lr" role="row">
+            <span role="cell" class="l-src">NAIRR Pilot</span>
+            <span role="cell" class="l-lim mono">proposal allocation</span>
+            <span role="cell" class="l-gate mono">faculty sponsor</span>
+            <span role="cell" class="l-acc"><span class="tag tag-blocked mono">locked</span></span>
+          </div>
+          <div class="lr" role="row">
+            <span role="cell" class="l-src">University clusters</span>
+            <span role="cell" class="l-lim mono">per-lab queue</span>
+            <span role="cell" class="l-gate mono">.edu login</span>
+            <span role="cell" class="l-acc"><span class="tag tag-blocked mono">locked</span></span>
+          </div>
+          <div class="lr lr-us" role="row">
+            <span role="cell" class="l-src"><span data-brand>noedu</span><span class="logo-dot">.</span></span>
+            <span role="cell" class="l-lim mono">$25 → $500+ / project</span>
+            <span role="cell" class="l-gate mono">a working repo</span>
+            <span role="cell" class="l-acc"><span class="badge-open mono">open · repo required</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- DRAFT founder note: rewrite in Naren's own words before launch. -->
+      <aside class="founder-note" aria-label="Who runs noedu">
+        <p>I'm a high school student doing ML research in North Carolina. Colab was enough to get my model training and not enough to finish anything. Every larger program I found wanted a faculty sponsor. I started <span data-brand>noedu</span> so students who already have working code can get the compute to finish it.</p>
+        <p class="founder-sig">
+          <span class="ink-1">Naren Saravanan</span>, founder
+          <a class="inline" data-founder-link href="#" hidden>LinkedIn</a>
+        </p>
       </aside>
 
-      <div class="doc-body">
-
-        <!-- Problem -->
-        <section class="section" id="problem">
-          <h2 class="h2">The .edu wall. <span class="ink-2">Free tiers cap out. Everything bigger is gated.</span></h2>
-          <div class="cols">
-            <div class="prose">
-              <p>Google Colab disconnects after 90 minutes. Kaggle gives you 30 hours a week. That's enough to prototype, and not enough to train.</p>
-              <p>The serious compute lives behind .edu gates. NAIRR, university clusters and academic cloud grants all ask for a faculty sponsor or an institutional affiliation. If you're 16 and building something real, you're locked out.</p>
-              <p class="punch"><span data-brand>noedu</span> removes the gate.</p>
-            </div>
-
-            <div class="table" role="table" aria-label="Where high school researchers can get GPU compute">
-              <div class="tr th" role="row">
-                <span role="columnheader">Source</span>
-                <span role="columnheader">Limit</span>
-                <span role="columnheader">For you</span>
-              </div>
-              <div class="tr" role="row">
-                <span role="cell">Google Colab</span>
-                <span role="cell" class="mono">90 min sessions</span>
-                <span role="cell"><span class="tag tag-muted">Prototype only</span></span>
-              </div>
-              <div class="tr" role="row">
-                <span role="cell">Kaggle</span>
-                <span role="cell" class="mono">30 GPU-h / week</span>
-                <span role="cell"><span class="tag tag-muted">Prototype only</span></span>
-              </div>
-              <div class="tr" role="row">
-                <span role="cell">NAIRR</span>
-                <span role="cell">faculty sponsor</span>
-                <span role="cell"><span class="tag tag-blocked">Locked</span></span>
-              </div>
-              <div class="tr" role="row">
-                <span role="cell">University clusters</span>
-                <span role="cell" class="mono">.edu login</span>
-                <span role="cell"><span class="tag tag-blocked">Locked</span></span>
-              </div>
-              <div class="tr tr-us" role="row">
-                <span role="cell"><span data-brand>noedu</span></span>
-                <span role="cell">a working repo</span>
-                <span role="cell"><span class="tag tag-open">Open</span></span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- How it works -->
-        <section class="section" id="how">
-          <h2 class="h2">How it works. <span class="ink-2">From a repo to released credits.</span></h2>
-          <ol class="log">
-            <li class="log-item">
-              <span class="log-dot" aria-hidden="true"></span>
-              <span class="log-state mono">opened</span>
-              <h3 class="log-title">Apply</h3>
-              <p>Submit a one-page research proposal and a working prototype: a GitHub repo showing your training loop running on a free tier. We don't fund ideas on paper. We fund working code.</p>
+      <section class="section" id="flow">
+        <h2 class="h2">From repo to research</h2>
+        <div class="flow">
+          <ol class="flow-steps">
+            <li>
+              <p class="flow-n mono">01</p>
+              <p><span class="ink-1">Send a GitHub repo and a one-page proposal.</span> The repo has to show your training loop running on Colab, Kaggle or your own machine. You sign in, connect GitHub and pick the repo.</p>
             </li>
-            <li class="log-item log-wait">
-              <span class="log-dot" aria-hidden="true"></span>
-              <span class="log-state mono">in review</span>
-              <h3 class="log-title">Get vetted</h3>
-              <p>Our technical review board of ML engineers and grad students audits your training script, hyperparameters and compute budget. If the pipeline is tight and the project is real, you're in.</p>
+            <li>
+              <p class="flow-n mono">02</p>
+              <p><span class="ink-1">A reviewer reads your <span class="mono">train.py</span>.</span> An ML engineer or grad student checks the data loader, mixed precision, batch size and whether your GPU-hour estimate holds up. An automated pass flags obvious problems first, but a person makes the call. Expect a list of changes before you get credits.</p>
             </li>
-            <li class="log-item log-go">
-              <span class="log-dot" aria-hidden="true"></span>
-              <span class="log-state mono">released</span>
-              <h3 class="log-title">Ship research</h3>
-              <p>Receive metered GPU credits with automatic idle shutoffs and hard spending caps, on an isolated sub-account instead of raw API keys. Publish your work and credit <span data-brand>noedu</span>.</p>
+            <li>
+              <p class="flow-n mono">03</p>
+              <p><span class="ink-1">Credits release in three tranches.</span> $25 to prove the pipeline on real hardware, $150 once a reviewer has seen clean logs and validation curves, then $500 or more for the full run. You work in an isolated sub-account on the provider and never hold a raw API key.</p>
             </li>
           </ol>
-        </section>
 
-        <!-- For researchers -->
-        <section class="section" id="researchers">
-          <h2 class="h2">What you get. <span class="ink-2">The compute a lab would give you, and the review.</span></h2>
-          <div class="get">
-            <div class="credits">
-              <p class="label">Cloud GPU credits</p>
-              <p class="big-figure mono">$25<span class="ink-3">–</span>$500+</p>
-              <p class="credits-foot">Released in tranches as your project hits milestones.</p>
+          <figure class="code code-train" aria-labelledby="train-cap">
+            <div class="code-bar">
+              <svg class="code-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+              <span class="mono">train.py</span>
+              <span class="code-cmd mono"><span class="ink-3">$</span> modal run train.py</span>
             </div>
-            <dl class="defs">
-              <div><dt>Hardware</dt><dd>H100 / A100-class GPUs through cloud providers, per project.</dd></div>
-              <div><dt>Mentorship</dt><dd>PhD students and industry ML engineers, for the length of your project.</dd></div>
-              <div><dt>Code review</dt><dd>Before every tranche, so you don't burn credits on an unoptimized loop.</dd></div>
-              <div><dt>Cohort</dt><dd>A community of high school researchers shipping real work.</dd></div>
-            </dl>
-          </div>
-          <div class="who">
-            <h3 class="who-title">Who should apply</h3>
-            <div class="who-body">
-              <p>High school students running ML research that needs more compute than free tiers give. You already have a working prototype and you can write PyTorch.</p>
-              <p class="ink-1">We're not a learning program. We're infrastructure for people who are already building.</p>
-              <a class="more" href="#faq">New to PyTorch? Read the FAQ<svg class="chev" aria-hidden="true"><use href="#chev"/></svg></a>
-            </div>
-          </div>
-        </section>
-
-        <!-- Paper band: sponsors + guardrails -->
-        <div class="paper" data-tone="paper">
-          <section class="section" id="sponsors">
-            <h2 class="h2">For sponsors. <span class="ink-2">GPU cloud providers, DevRel teams and donors.</span></h2>
-            <div class="cols cols-sponsor">
-              <div class="sponsor-copy">
-                <p class="lede-sm"><span data-brand>noedu</span> is a 501(c)(3) fiscal-sponsored nonprofit. Compute credit donations are tax-deductible.</p>
-                <ul class="list">
-                  <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>Your brand acknowledged in every paper, repo and blog post produced on your credits</li>
-                  <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>A pipeline built to prevent waste: automated shutoffs, tranche funding, technical review before every allocation</li>
-                  <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>Developer mindshare with the next generation of ML engineers</li>
-                  <li><svg class="tick" aria-hidden="true"><use href="#tick"/></svg>Impact reporting: published papers, conference acceptances, open-source adoption</li>
-                </ul>
-                <div class="actions">
-                  <a class="btn btn-dark" data-email-link href="mailto:grants@noedu.org"><span>Partner with <span data-brand>noedu</span></span></a>
-                  <a class="more" href="#guardrails">See the guardrails<svg class="chev" aria-hidden="true"><use href="#chev"/></svg></a>
-                </div>
-                <p class="founder" data-founder hidden></p>
-              </div>
-              <div class="partners">
-                <p class="label">Current partners</p>
-                <div class="slots">
-                  <span class="slot mono">open slot</span>
-                  <span class="slot mono">open slot</span>
-                  <span class="slot mono">open slot</span>
-                  <span class="slot mono">open slot</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section class="section" id="guardrails">
-            <h2 class="h2">Why sponsors trust us. <span class="ink-2">Every dollar passes a gate.</span></h2>
-
-            <ol class="ladder" aria-label="Tranche funding">
-              <li class="rung rung-go">
-                <span class="rung-node" aria-hidden="true"></span>
-                <span class="rung-step mono">Tranche 1</span>
-                <span class="rung-amt mono">$25</span>
-                <span class="rung-name">Prove the pipeline</span>
-                <span class="rung-gate">Unlocks after a free-tier run is reviewed</span>
-              </li>
-              <li class="rung rung-wait">
-                <span class="rung-node" aria-hidden="true"></span>
-                <span class="rung-step mono">Tranche 2</span>
-                <span class="rung-amt mono">$150</span>
-                <span class="rung-name">Train for real</span>
-                <span class="rung-gate">Unlocks on clean logs and validation curves</span>
-              </li>
-              <li class="rung">
-                <span class="rung-node" aria-hidden="true"></span>
-                <span class="rung-step mono">Tranche 3</span>
-                <span class="rung-amt mono">$500+</span>
-                <span class="rung-name">Scale the result</span>
-                <span class="rung-gate">Unlocks on milestone sign-off</span>
-              </li>
-            </ol>
-
-            <div class="guard-grid">
-              <figure class="code" aria-label="Example guardrails file attached to a funded project">
-                <div class="code-bar">
-                  <svg class="code-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
-                  <span class="mono">projects/0142/guardrails.yaml</span>
-                  <span class="code-chip">example</span>
-                </div>
-<pre class="code-body mono"><code><span class="l"><i># attached before a single dollar is released</i></span>
-<span class="l"><b>project</b>: retinal-vit-64</span>
+<pre class="code-body mono"><code><span class="l"><i># your Colab loop, moved onto a funded Modal sub-account</i></span>
+<span class="l"><b>import</b> modal</span>
 <span class="l"></span>
-<span class="l"><b>account</b>:</span>
-<span class="l">  <b>type</b>: isolated_sub_account</span>
-<span class="l">  <b>raw_api_keys</b>: <em>none</em>        <i># never the master account</i></span>
+<span class="l">app = modal.App(<b>"retinal-vit"</b>)</span>
+<span class="l">image = (modal.Image.debian_slim()</span>
+<span class="l">         .pip_install(<b>"torch"</b>, <b>"torchvision"</b>, <b>"timm"</b>)</span>
+<span class="l">         .add_local_python_source(<b>"model"</b>))</span>
+<span class="l">ckpt = modal.Volume.from_name(<b>"retinal-vit-ckpt"</b>, create_if_missing=<b>True</b>)</span>
+<span class="l"></span>
+<span class="l hl">@app.function(gpu=<b>"A100-80GB"</b>, image=image,</span>
+<span class="l hl">              volumes={<b>"/ckpt"</b>: ckpt}, timeout=<b>6</b> * <b>60</b> * <b>60</b>)</span>
+<span class="l"><b>def</b> train(epochs: int = <b>30</b>, batch_size: int = <b>256</b>):</span>
+<span class="l">    <b>import</b> torch</span>
+<span class="l">    <b>from</b> model <b>import</b> build_model, make_loaders</span>
+<span class="l"></span>
+<span class="l">    model = build_model().cuda()</span>
+<span class="l hl">    train_dl, val_dl = make_loaders(batch_size, num_workers=<b>8</b>, pin_memory=<b>True</b>)</span>
+<span class="l">    opt = torch.optim.AdamW(model.parameters(), lr=<b>3e-4</b>)</span>
+<span class="l"></span>
+<span class="l">    <b>for</b> epoch <b>in</b> range(epochs):</span>
+<span class="l">        model.train()</span>
+<span class="l">        <b>for</b> x, y <b>in</b> train_dl:</span>
+<span class="l">            x, y = x.cuda(non_blocking=<b>True</b>), y.cuda(non_blocking=<b>True</b>)</span>
+<span class="l hl">            <b>with</b> torch.autocast(<b>"cuda"</b>, dtype=torch.bfloat16):</span>
+<span class="l">                loss = torch.nn.functional.cross_entropy(model(x), y)</span>
+<span class="l">            opt.zero_grad(set_to_none=<b>True</b>)</span>
+<span class="l">            loss.backward()</span>
+<span class="l">            opt.step()</span>
+<span class="l">        torch.save(model.state_dict(), f<b>"/ckpt/epoch{epoch:03d}.pt"</b>)</span>
+<span class="l">        ckpt.commit()</span>
+<span class="l"></span>
+<span class="l">@app.local_entrypoint()</span>
+<span class="l"><b>def</b> main():</span>
+<span class="l">    train.remote()</span></code></pre>
+            <figcaption class="code-cap" id="train-cap">Highlighted: the lines reviewers ask about most. Hardware choice, a data loader that keeps the GPU fed, and bf16 autocast. The project name is an example.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="paper" data-tone="paper">
+      <div class="wrap">
+
+        <section class="section" id="guardrails">
+          <h2 class="h2">An idle GPU gets shut off after 30 minutes.</h2>
+
+          <div class="guard-lead">
+            <div class="guard-lead-copy">
+              <p class="lede-sm">Every funded instance reports GPU utilization. If it stays under 10% for 30 minutes, the instance stops and billing stops with it. Checkpoints on the project volume are kept, so a student who walked away loses only the idle time.</p>
+              <dl class="facts">
+                <div><dt>trigger</dt><dd class="mono">gpu util &lt; 10%</dd></div>
+                <div><dt>window</dt><dd class="mono">30 min <span class="paper-3">(60 for long eval phases)</span></dd></div>
+                <div><dt>kept</dt><dd class="mono">checkpoints, logs</dd></div>
+                <div><dt>stopped</dt><dd class="mono">instance, spend</dd></div>
+              </dl>
+            </div>
+            <figure class="code" aria-label="Example guardrails file attached to a funded project">
+              <div class="code-bar">
+                <svg class="code-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+                <span class="mono">projects/retinal-vit/guardrails.yaml</span>
+              </div>
+<pre class="code-body mono"><code><span class="l"><i># attached before any credits are released</i></span>
+<span class="l"><b>account</b>: isolated_sub_account</span>
+<span class="l"><b>raw_api_keys</b>: none</span>
+<span class="l"></span>
+<span class="l hl"><b>idle_shutdown</b>:</span>
+<span class="l hl">  <b>metric</b>: gpu_utilization</span>
+<span class="l hl">  <b>below</b>: 10%</span>
+<span class="l hl">  <b>for</b>: 30m</span>
 <span class="l"></span>
 <span class="l"><b>budget</b>:</span>
 <span class="l">  <b>tranche</b>: 1</span>
-<span class="l">  <b>released</b>: <u>$25.00</u></span>
-<span class="l hl">  <b>hard_cap</b>: <u>$25.00</u>          <i># spend stops here</i></span>
-<span class="l">  <b>next_unlock</b>: <s>$150</s>         <i># reviewer sign-off</i></span>
+<span class="l">  <b>hard_cap</b>: $25.00</span>
+<span class="l">  <b>warn_at</b>: 80%</span>
 <span class="l"></span>
-<span class="l"><b>idle_shutdown</b>:</span>
-<span class="l hl">  <b>trigger</b>: low_gpu_utilization</span>
-<span class="l hl">  <b>after</b>: 30m</span>
-<span class="l"></span>
-<span class="l"><b>unlock_requires</b>: [clean_logs, validation_curves]</span>
-<span class="l"><b>proof_of_work</b>: [open_source_repo, acknowledgment]</span></code></pre>
-              </figure>
-              <dl class="guards">
-                <div class="guard">
-                  <dt>Prototype first</dt>
-                  <dd>No credits without a working repo. Every applicant proves the pipeline runs cleanly on a free tier before receiving a dollar.</dd>
-                </div>
-                <div class="guard">
-                  <dt>Tranche funding</dt>
-                  <dd>Credits release in milestones, unlocked only when a reviewer signs off on clean logs and validation curves.</dd>
-                </div>
-                <div class="guard">
-                  <dt>Automated kill-switches</dt>
-                  <dd>Instances terminate after <span class="mono">30–60 min</span> of low GPU utilization. Hard dollar caps per project. No forgotten SSH sessions draining the pool.</dd>
-                </div>
-                <div class="guard">
-                  <dt>No raw API keys</dt>
-                  <dd>Students get isolated sub-accounts with spending ceilings, never direct access to a master cloud account.</dd>
-                </div>
-                <div class="guard">
-                  <dt>Proof of work</dt>
-                  <dd>Every funded project ships an open-source repo, a technical write-up or a preprint.</dd>
-                </div>
-              </dl>
-            </div>
-          </section>
-        </div>
-
-        <!-- Impact -->
-        <section class="section" id="impact">
-          <h2 class="h2">Impact. <span class="ink-2">Cohort 1 launches Spring 2027.</span></h2>
-          <dl class="stats">
-            <div class="stat"><dt>Fellows funded</dt><dd class="mono">—</dd></div>
-            <div class="stat"><dt>Papers published</dt><dd class="mono">—</dd></div>
-            <div class="stat"><dt>GPU hours allocated</dt><dd class="mono">—</dd></div>
-          </dl>
-          <p class="note">Numbers are updated quarterly once the first cohort is running.</p>
-        </section>
-
-        <!-- FAQ -->
-        <section class="section" id="faq">
-          <h2 class="h2">Questions. <span class="ink-2">Short answers.</span></h2>
-          <div class="faq">
-            <details>
-              <summary>Do I need to be in the U.S.?<span class="plus" aria-hidden="true"></span></summary>
-              <p>We prioritize U.S.-based students at first, but accept international applicants with strong proposals.</p>
-            </details>
-            <details>
-              <summary>What if I don't know PyTorch yet?<span class="plus" aria-hidden="true"></span></summary>
-              <p><span data-brand>noedu</span> is compute infrastructure, not a learning program. Start with fast.ai, Andrej Karpathy's tutorials or the Hugging Face courses, then apply once you have a working prototype.</p>
-            </details>
-            <details>
-              <summary>How much compute can I get?<span class="plus" aria-hidden="true"></span></summary>
-              <p>Projects start with a small tranche (<span class="mono">$25–$50</span>) to prove the pipeline works. Successful projects unlock <span class="mono">$150–$500+</span> more, based on milestones and reviewer sign-off.</p>
-            </details>
-            <details>
-              <summary>Can I use the credits on any cloud provider?<span class="plus" aria-hidden="true"></span></summary>
-              <p>Credits come from the providers we have active partnerships with. You're matched to the one that best fits your project's hardware needs.</p>
-            </details>
-            <details>
-              <summary>What do I owe?<span class="plus" aria-hidden="true"></span></summary>
-              <p>One line in your acknowledgments, plus an open-source repo or a technical write-up. That's it.</p>
-              <pre class="ack mono">Compute for this work was supported by <span data-brand-title>Noedu</span>.</pre>
-            </details>
-            <details>
-              <summary>I'm a sponsor. How do I donate credits?<span class="plus" aria-hidden="true"></span></summary>
-              <p>Email <a class="inline" data-email-link href="mailto:grants@noedu.org"><span data-email>grants@noedu.org</span></a>. We're a 501(c)(3) fiscal-sponsored nonprofit, so donations are tax-deductible.</p>
-            </details>
+<span class="l"><b>unlock_next</b>: [clean_logs, validation_curves]</span></code></pre>
+            </figure>
           </div>
-        </section>
 
-        <!-- Apply -->
-        <section class="section apply" id="apply">
-          <div class="apply-panel">
-            <div class="apply-copy">
-              <h2 class="apply-title">Have a training loop that runs? <span class="ink-2">Apply for compute.</span></h2>
-              <p>Cohort 1 launches Spring 2027. Bring three things:</p>
+          <ul class="guard-minor">
+            <li><span class="paper-1">Hard cap per tranche.</span> Spend stops at the released amount. The student and a reviewer get an email at 80%.</li>
+            <li><span class="paper-1">No raw keys.</span> Students work in a sub-account with its own ceiling, never on a master cloud account.</li>
+            <li><span class="paper-1">Code before credits.</span> Every applicant submits a working GitHub repo before receiving any credits.</li>
+          </ul>
+
+          <div class="tranches" aria-label="Tranche sizes, drawn to scale">
+            <div class="tbar" aria-hidden="true">
+              <span class="tseg" style="--w:25"></span>
+              <span class="tseg" style="--w:150"></span>
+              <span class="tseg" style="--w:500"></span>
             </div>
-            <ol class="bring">
-              <li><span class="bring-n mono">1</span>A one-page research proposal</li>
-              <li><span class="bring-n mono">2</span>A GitHub repo with your loop running on a free tier</li>
-              <li><span class="bring-n mono">3</span>A rough compute budget in GPU-hours</li>
+            <ol class="tlabels">
+              <li style="--w:25"><span class="mono paper-1">$25</span><span>pipeline runs on real hardware</span></li>
+              <li style="--w:150"><span class="mono paper-1">$150</span><span>after clean logs and validation curves</span></li>
+              <li style="--w:500"><span class="mono paper-1">$500+</span><span>after milestone sign-off, for the full run</span></li>
             </ol>
-            <div class="apply-actions">
+          </div>
+        </section>
+
+        <section class="section" id="sponsors">
+          <h2 class="h2">Where do the credits come from?</h2>
+          <div class="cols cols-sponsor">
+            <div class="sponsor-copy">
+              <p class="lede-sm">GPU cloud providers donate them. The first providers we're approaching are Modal, Runpod, Together AI and Lambda. None has signed yet.</p>
+              <p>A sponsor gets an acknowledgment line in every paper, repo and write-up produced on its credits, plus a per-project usage report with GPU-hours, utilization and idle shutoffs. <span data-brand>noedu</span> is a 501(c)(3) fiscal-sponsored nonprofit, so credit donations are tax-deductible.</p>
+              <p>Cohort 1 starts Spring 2027, so there's nothing to count yet. Once it runs, project totals will be public at <span class="mono paper-1">app.noedu.org/impact</span>.</p>
               <div class="actions">
-                <a class="btn btn-primary" data-apply href="#apply">Start an application</a>
-                <a class="more" data-email-link href="mailto:grants@noedu.org">Ask a question<svg class="chev" aria-hidden="true"><use href="#chev"/></svg></a>
+                <a class="btn btn-dark" data-email-link href="mailto:grants@noedu.org">Email <span data-email>grants@noedu.org</span></a>
               </div>
-              <p class="cta-note mono">You owe one acknowledgment line · U.S.-first, international welcome</p>
+            </div>
+            <div class="slots" aria-label="Partners: all slots open">
+              <span class="slot slot-lead"><span class="mono">first partner</span><span class="slot-open">open</span></span>
+              <span class="slot mono">open</span>
+              <span class="slot mono">open</span>
+              <span class="slot slot-wide mono">open</span>
             </div>
           </div>
         </section>
+
       </div>
+    </div>
+
+    <div class="wrap">
+      <section class="section" id="faq">
+        <h2 class="h2">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Do I need to be in the U.S.?<span class="plus" aria-hidden="true"></span></summary>
+            <p>U.S. students get priority in Cohort 1. International applicants with strong proposals are accepted.</p>
+          </details>
+          <details>
+            <summary>What if I don't know PyTorch yet?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Apply once you have a prototype training. fast.ai, Andrej Karpathy's Zero to Hero videos and the Hugging Face courses will get you there.</p>
+          </details>
+          <details>
+            <summary>How much compute can I get?<span class="plus" aria-hidden="true"></span></summary>
+            <p><span class="mono">$25</span> first, then <span class="mono">$150</span>, then <span class="mono">$500</span> or more. At typical A100 rates that's roughly a few hours, then a couple of days, then a couple of weeks of single-GPU time.</p>
+          </details>
+          <details>
+            <summary>Which cloud will I be on?<span class="plus" aria-hidden="true"></span></summary>
+            <p>Whichever sponsor fits your hardware. We're starting with Modal, Runpod, Together AI and Lambda. You can name a preference when you apply.</p>
+          </details>
+          <details>
+            <summary>What do I owe?<span class="plus" aria-hidden="true"></span></summary>
+            <p>An open-source repo, a technical write-up or a preprint, with this line in the acknowledgments:</p>
+            <pre class="ack mono">Compute for this work was supported by <span data-brand-title>Noedu</span>.</pre>
+          </details>
+          <details>
+            <summary>Does an AI grade my application?<span class="plus" aria-hidden="true"></span></summary>
+            <p>An automated pass reads your repo and lists likely problems, like a missing data loader or no mixed precision. A human reviewer reads that list and your code, then decides.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section close" id="apply">
+        <h2 class="close-title">Apply with a repo that already trains.</h2>
+        <p>Bring a one-page proposal, the GitHub repo and a rough estimate in GPU-hours. Applications for Cohort 1 open before Spring 2027.</p>
+        <div class="actions">
+          <a class="btn btn-primary" data-apply href="#apply">Start an application<span class="arrow" aria-hidden="true">→</span></a>
+          <a class="more" data-email-link href="mailto:grants@noedu.org">Ask a question first<svg class="chev" aria-hidden="true"><use href="#chev"/></svg></a>
+        </div>
+      </section>
     </div>
   </main>
 
   <footer class="footer">
     <div class="wrap">
-      <div class="foot-grid">
-        <div class="foot-brand">
-          <a class="logo" href="#top"><span data-brand>noedu</span><span class="logo-dot">.</span></a>
-          <p>GPU compute for researchers without an institution.</p>
-          <p class="founder" data-founder hidden></p>
-        </div>
-        <div class="foot-col">
-          <p class="foot-h">Researchers</p>
-          <a href="#how">How it works</a>
-          <a href="#researchers">What you get</a>
-          <a href="#apply">Apply</a>
-        </div>
-        <div class="foot-col">
-          <p class="foot-h">Sponsors</p>
-          <a href="#sponsors">Partner with us</a>
-          <a href="#guardrails">Guardrails</a>
-          <a href="#impact">Impact</a>
-        </div>
-        <div class="foot-col">
-          <p class="foot-h">Elsewhere</p>
+      <div class="foot-row">
+        <a class="logo" href="#top"><span data-brand>noedu</span><span class="logo-dot">.</span></a>
+        <nav class="foot-links" aria-label="Footer">
           <a href="#faq">FAQ</a>
           <a data-github href="#">GitHub</a>
           <a data-twitter href="#">Twitter / X</a>
           <a data-email-link href="mailto:grants@noedu.org"><span data-email>grants@noedu.org</span></a>
-        </div>
+        </nav>
       </div>
       <div class="foot-legal mono">
-        <span>A 501(c)(3) fiscal-sponsored nonprofit</span>
-        <span>Last updated <span data-updated>November 2026</span></span>
+        <span>Founded by <a class="inline" data-founder-name href="#">Naren Saravanan</a>, a high school ML researcher in North Carolina</span>
+        <span>501(c)(3) fiscal-sponsored nonprofit · updated <span data-updated>November 2026</span></span>
       </div>
     </div>
   </footer>

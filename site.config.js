@@ -8,16 +8,15 @@ window.SITE = {
   name: "noedu",                 // shown as "noedu." (the period is added by the logo markup)
   domain: "noedu.org",
   email: "grants@noedu.org",
-  applyUrl: "#apply",           // swap for your Tally / Google Form / Typeform link
+  applyUrl: "https://app.noedu.org",   // the student portal (portal/ in this repo)
   github: "#",
   twitter: "#",
   lastUpdated: "November 2026",
 
-  // Who runs this. Leave name empty to hide the line.
-  // Shows as: "Run by <name>, <note>" in the sponsors section and footer.
+  // The founder note and footer name the founder in the HTML.
+  // Set url to a LinkedIn or personal page and the "LinkedIn" link appears.
   founder: {
-    name: "",                   // e.g. "Your Name"
-    note: "",                   // e.g. "a high school ML researcher in <city>"
-    url: "",                    // e.g. LinkedIn or personal site
+    name: "Naren Saravanan",
+    url: "",                    // TODO: LinkedIn URL
   },
 };

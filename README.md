@@ -30,9 +30,9 @@ Every logo, wordmark, email link and the page title update from there. The HTML 
 
 ## Placeholders to fill in
 
-- `applyUrl` in `site.config.js` (application form link)
+- `applyUrl` in `site.config.js` points at the student portal, https://app.noedu.org (source in `portal/`, deployed as its own Vercel project with root directory `portal`)
 - GitHub and Twitter/X links in `site.config.js`
-- `founder` in `site.config.js` (the "Run by" line sponsors see; hidden while empty)
-- Partner logos in the sponsors section (currently "Open slot")
-- Impact numbers after Cohort 1
-- The example application in the hero (#0142) is illustrative
+- `founder.url` in `site.config.js` (LinkedIn; the link stays hidden while empty)
+- The founder note under the comparison table is a draft. Rewrite it in your own words
+- The idle-shutoff numbers (under 10% GPU utilization for 30 minutes) are the proposed policy. Confirm them before launch
+- Partner slots in the sponsors section (all "open")
