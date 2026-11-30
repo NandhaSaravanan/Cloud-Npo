@@ -16,7 +16,7 @@ window.SITE = {
   // The founder note and footer name the founder in the HTML.
   // Set url to a LinkedIn or personal page and the "LinkedIn" link appears.
   founder: {
-    name: "Naren Saravanan",
+    name: "Nandha Saravanan",
     url: "",                    // TODO: LinkedIn URL
   },
 };
