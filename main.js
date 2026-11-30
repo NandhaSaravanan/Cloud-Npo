@@ -52,6 +52,17 @@
 
   var hasIO = "IntersectionObserver" in window;
 
+  /* ---- GPU die: 12 x 12 cores, the wave runs diagonally ---- */
+  each(".cores", function (box) {
+    var frag = document.createDocumentFragment();
+    for (var r = 0; r < 12; r++) for (var c = 0; c < 12; c++) {
+      var b = document.createElement("b");
+      b.style.setProperty("--d", String(r + c));
+      frag.appendChild(b);
+    }
+    box.appendChild(frag);
+  });
+
   /* ---- Contents rail: mark the current section, flip tone over the paper band ---- */
   var toc = document.querySelector(".toc");
   if (toc && hasIO) {
