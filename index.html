@@ -13,8 +13,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0a'/%3E%3Ccircle cx='22' cy='21' r='4' fill='%234ade80'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:slnt,wght@-10..0,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=mark2">
   <script defer src="site.config.js"></script>
 </head>
 <body>
@@ -46,26 +46,42 @@
 
   <main id="main">
 
-    <section class="hero">
-      <div class="wrap">
-        <p class="hero-kicker mono">cohort 1 · spring 2027</p>
-        <h1 class="display">GPU compute for researchers <span class="ink-2">without an institution.</span></h1>
-        <p class="lede"><span data-brand>noedu</span> gives donated cloud GPU credits to high school students whose training loop already runs on a free tier. You don't need a .edu address.</p>
-        <a class="btn btn-primary" data-apply href="#apply">Apply with your repo<span class="arrow" aria-hidden="true">→</span></a>
+    <!-- Hero: the GPU package sits behind the copy and scrolls away with it (gpu3d.js) -->
+    <section class="hero-3d">
+      <canvas class="gpu3d" aria-hidden="true"></canvas>
+      <div class="gpu-label" aria-hidden="true"><span class="gpu-label-name"></span><span class="gpu-label-detail"></span></div>
+      <p class="story-hint" aria-hidden="true">hover a part · drag to turn</p>
+      <div class="wrap hero-3d-inner">
+        <div class="step-copy">
+          <p class="eyebrow">cohort 1 · spring 2027</p>
+          <h1 class="display"><span class="mark">GPU compute</span> for researchers <em class="soft">without an institution.</em></h1>
+          <p class="lede"><span data-brand>noedu</span> gives donated cloud GPU credits to high school students whose training loop already runs on a free tier. You don't need a .edu address.</p>
+          <a class="btn btn-primary" data-apply href="#apply">Apply with your repo<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission" aria-labelledby="mission-title">
+      <div class="wrap split">
+        <p class="eyebrow">mission</p>
+        <h2 class="h2" id="mission-title">Compute shouldn't depend on <span class="mark">which school you go to.</span></h2>
+        <p class="step-body">Free tiers get a model training. Finishing it takes real hardware, and that hardware sits behind a faculty sponsor or a .edu login. We route donated GPU credits to students who have already shown their code runs, and account for every dollar.</p>
       </div>
     </section>
 
     <div class="wrap">
 
       <section class="section" id="gap">
-        <h2 class="h2">Where a high schooler can get a GPU</h2>
-        <div class="prose">
-          <p>Colab's free tier drops idle sessions after 90 minutes and caps a runtime at 12 hours. Kaggle gives you about 30 GPU-hours a week. Both are enough to get a model training. Neither is enough to finish a paper.</p>
-          <p>NAIRR, university clusters and academic cloud grants all ask for a faculty sponsor or a .edu login.</p>
+        <div class="split">
+          <h2 class="h2">Where a high schooler <span class="mark">can get a GPU.</span></h2>
+          <div class="prose">
+            <p>Colab's free tier drops idle sessions after 90 minutes and caps a runtime at 12 hours. Kaggle gives you about 30 GPU-hours a week. Both are enough to get a model training. Neither is enough to finish a paper.</p>
+            <p>NAIRR, university clusters and academic cloud grants all ask for a faculty sponsor or a .edu login.</p>
+          </div>
         </div>
 
         <div class="ledger" role="table" aria-label="Where high school researchers can get GPU compute">
-          <div class="lr lh mono" role="row">
+          <div class="lr lh" role="row">
             <span role="columnheader">source</span>
             <span role="columnheader">limit</span>
             <span role="columnheader">gate</span>
@@ -73,33 +89,33 @@
           </div>
           <div class="lr" role="row">
             <span role="cell" class="l-src">Google Colab</span>
-            <span role="cell" class="l-lim mono">90 min idle · 12 h max</span>
-            <span role="cell" class="l-gate mono">none</span>
-            <span role="cell" class="l-acc"><span class="tag tag-muted mono">prototype only</span></span>
+            <span role="cell" class="l-lim">90 min idle · 12 h max</span>
+            <span role="cell" class="l-gate">none</span>
+            <span role="cell" class="l-acc"><span class="tag tag-muted">prototype only</span></span>
           </div>
           <div class="lr" role="row">
             <span role="cell" class="l-src">Kaggle</span>
-            <span role="cell" class="l-lim mono">~30 GPU-h / week</span>
-            <span role="cell" class="l-gate mono">phone verification</span>
-            <span role="cell" class="l-acc"><span class="tag tag-muted mono">prototype only</span></span>
+            <span role="cell" class="l-lim">~30 GPU-h / week</span>
+            <span role="cell" class="l-gate">phone verification</span>
+            <span role="cell" class="l-acc"><span class="tag tag-muted">prototype only</span></span>
           </div>
           <div class="lr" role="row">
             <span role="cell" class="l-src">NAIRR Pilot</span>
-            <span role="cell" class="l-lim mono">proposal allocation</span>
-            <span role="cell" class="l-gate mono">faculty sponsor</span>
-            <span role="cell" class="l-acc"><span class="tag tag-blocked mono">locked</span></span>
+            <span role="cell" class="l-lim">proposal allocation</span>
+            <span role="cell" class="l-gate">faculty sponsor</span>
+            <span role="cell" class="l-acc"><span class="tag tag-blocked">locked</span></span>
           </div>
           <div class="lr" role="row">
             <span role="cell" class="l-src">University clusters</span>
-            <span role="cell" class="l-lim mono">per-lab queue</span>
-            <span role="cell" class="l-gate mono">.edu login</span>
-            <span role="cell" class="l-acc"><span class="tag tag-blocked mono">locked</span></span>
+            <span role="cell" class="l-lim">per-lab queue</span>
+            <span role="cell" class="l-gate">.edu login</span>
+            <span role="cell" class="l-acc"><span class="tag tag-blocked">locked</span></span>
           </div>
           <div class="lr lr-us" role="row">
             <span role="cell" class="l-src"><span data-brand>noedu</span><span class="logo-dot">.</span></span>
-            <span role="cell" class="l-lim mono">$25 → $500+ / project</span>
-            <span role="cell" class="l-gate mono">a working repo</span>
-            <span role="cell" class="l-acc"><span class="badge-open mono">open · repo required</span></span>
+            <span role="cell" class="l-lim">$25 → $500+ / project</span>
+            <span role="cell" class="l-gate">a working repo</span>
+            <span role="cell" class="l-acc"><span class="badge-open">open · repo required</span></span>
           </div>
         </div>
       </section>
@@ -114,20 +130,29 @@
       </aside>
 
       <section class="section" id="flow">
-        <h2 class="h2">From repo to research</h2>
+        <h2 class="h2"><span class="mark">From repo to research.</span></h2>
         <div class="flow">
           <ol class="flow-steps">
             <li>
-              <p class="flow-n mono">01</p>
-              <p><span class="ink-1">Send a GitHub repo and a one-page proposal.</span> The repo has to show your training loop running on Colab, Kaggle or your own machine. You sign in, connect GitHub and pick the repo.</p>
+              <p class="flow-n">01</p>
+              <div>
+                <h3 class="row-title">Send a GitHub repo and a one-page proposal.</h3>
+                <p>The repo has to show your training loop running on Colab, Kaggle or your own machine. You sign in, connect GitHub and pick the repo.</p>
+              </div>
             </li>
             <li>
-              <p class="flow-n mono">02</p>
-              <p><span class="ink-1">A reviewer reads your <span class="mono">train.py</span>.</span> An ML engineer or grad student checks the data loader, mixed precision, batch size and whether your GPU-hour estimate holds up. An automated pass flags obvious problems first, but a person makes the call. Expect a list of changes before you get credits.</p>
+              <p class="flow-n">02</p>
+              <div>
+                <h3 class="row-title">A reviewer reads your <span class="mono">train.py</span>.</h3>
+                <p>An ML engineer or grad student checks the data loader, mixed precision, batch size and whether your GPU-hour estimate holds up. An automated pass flags obvious problems first, but a person makes the call. Expect a list of changes before you get credits.</p>
+              </div>
             </li>
             <li>
-              <p class="flow-n mono">03</p>
-              <p><span class="ink-1">Credits release in three tranches.</span> $25 to prove the pipeline on real hardware, $150 once a reviewer has seen clean logs and validation curves, then $500 or more for the full run. You work in an isolated sub-account on the provider and never hold a raw API key.</p>
+              <p class="flow-n">03</p>
+              <div>
+                <h3 class="row-title">Credits release in three tranches.</h3>
+                <p>$25 to prove the pipeline on real hardware, $150 once a reviewer has seen clean logs and validation curves, then $500 or more for the full run. You work in an isolated sub-account on the provider and never hold a raw API key.</p>
+              </div>
             </li>
           </ol>
 
@@ -182,16 +207,16 @@
       <div class="wrap">
 
         <section class="section" id="guardrails">
-          <h2 class="h2">An idle GPU gets shut off after 30 minutes.</h2>
+          <h2 class="h2">An idle GPU gets shut off <span class="mark">after 30 minutes.</span></h2>
 
           <div class="guard-lead">
             <div class="guard-lead-copy">
               <p class="lede-sm">Every funded instance reports GPU utilization. If it stays under 10% for 30 minutes, the instance stops and billing stops with it. Checkpoints on the project volume are kept, so a student who walked away loses only the idle time.</p>
               <dl class="facts">
-                <div><dt>trigger</dt><dd class="mono">gpu util &lt; 10%</dd></div>
-                <div><dt>window</dt><dd class="mono">30 min <span class="paper-3">(60 for long eval phases)</span></dd></div>
-                <div><dt>kept</dt><dd class="mono">checkpoints, logs</dd></div>
-                <div><dt>stopped</dt><dd class="mono">instance, spend</dd></div>
+                <div><dt>trigger</dt><dd>gpu util &lt; 10%</dd></div>
+                <div><dt>window</dt><dd>30 min <span class="paper-3">(60 for long eval phases)</span></dd></div>
+                <div><dt>kept</dt><dd>checkpoints, logs</dd></div>
+                <div><dt>stopped</dt><dd>instance, spend</dd></div>
               </dl>
             </div>
             <figure class="code" aria-label="Example guardrails file attached to a funded project">
@@ -218,9 +243,9 @@
           </div>
 
           <ul class="guard-minor">
-            <li><span class="paper-1">Hard cap per tranche.</span> Spend stops at the released amount. The student and a reviewer get an email at 80%.</li>
-            <li><span class="paper-1">No raw keys.</span> Students work in a sub-account with its own ceiling, never on a master cloud account.</li>
-            <li><span class="paper-1">Code before credits.</span> Every applicant submits a working GitHub repo before receiving any credits.</li>
+            <li><h3 class="row-title">Hard cap per tranche.</h3><p>Spend stops at the released amount. The student and a reviewer get an email at 80%.</p></li>
+            <li><h3 class="row-title">No raw keys.</h3><p>Students work in a sub-account with its own ceiling, never on a master cloud account.</p></li>
+            <li><h3 class="row-title">Code before credits.</h3><p>Every applicant submits a working GitHub repo before receiving any credits.</p></li>
           </ul>
 
           <div class="tranches" aria-label="Tranche sizes, drawn to scale">
@@ -230,15 +255,15 @@
               <span class="tseg" style="--w:500"></span>
             </div>
             <ol class="tlabels">
-              <li style="--w:25"><span class="mono paper-1">$25</span><span>pipeline runs on real hardware</span></li>
-              <li style="--w:150"><span class="mono paper-1">$150</span><span>after clean logs and validation curves</span></li>
-              <li style="--w:500"><span class="mono paper-1">$500+</span><span>after milestone sign-off, for the full run</span></li>
+              <li style="--w:25"><span class="amount">$25</span><span>pipeline runs on real hardware</span></li>
+              <li style="--w:150"><span class="amount">$150</span><span>after clean logs and validation curves</span></li>
+              <li style="--w:500"><span class="amount">$500+</span><span>after milestone sign-off, for the full run</span></li>
             </ol>
           </div>
         </section>
 
         <section class="section" id="sponsors">
-          <h2 class="h2">Where do the credits come from?</h2>
+          <h2 class="h2"><span class="mark">Where do the credits come from?</span></h2>
           <div class="cols cols-sponsor">
             <div class="sponsor-copy">
               <p class="lede-sm">GPU cloud providers donate them. The first providers we're approaching are Modal, Runpod, Together AI and Lambda. None has signed yet.</p>
@@ -249,10 +274,10 @@
               </div>
             </div>
             <div class="slots" aria-label="Partners: all slots open">
-              <span class="slot slot-lead"><span class="mono">first partner</span><span class="slot-open">open</span></span>
-              <span class="slot mono">open</span>
-              <span class="slot mono">open</span>
-              <span class="slot slot-wide mono">open</span>
+              <span class="slot slot-lead"><span class="eyebrow">first partner</span><span class="slot-open">open</span></span>
+              <span class="slot">open</span>
+              <span class="slot">open</span>
+              <span class="slot slot-wide">open</span>
             </div>
           </div>
         </section>
@@ -262,7 +287,7 @@
 
     <div class="wrap">
       <section class="section" id="faq">
-        <h2 class="h2">Questions</h2>
+        <h2 class="h2"><span class="mark">Questions.</span></h2>
         <div class="faq">
           <details>
             <summary>Do I need to be in the U.S.?<span class="plus" aria-hidden="true"></span></summary>
@@ -274,7 +299,7 @@
           </details>
           <details>
             <summary>How much compute can I get?<span class="plus" aria-hidden="true"></span></summary>
-            <p><span class="mono">$25</span> first, then <span class="mono">$150</span>, then <span class="mono">$500</span> or more. At typical A100 rates that's roughly a few hours, then a couple of days, then a couple of weeks of single-GPU time.</p>
+            <p>$25 first, then $150, then $500 or more. At typical A100 rates that's roughly a few hours, then a couple of days, then a couple of weeks of single-GPU time.</p>
           </details>
           <details>
             <summary>Which cloud will I be on?<span class="plus" aria-hidden="true"></span></summary>
@@ -293,11 +318,13 @@
       </section>
 
       <section class="section close" id="apply">
-        <h2 class="close-title">Apply with a repo that already trains.</h2>
-        <p>Bring a one-page proposal, the GitHub repo and a rough estimate in GPU-hours. Applications for Cohort 1 open before Spring 2027.</p>
-        <div class="actions">
-          <a class="btn btn-primary" data-apply href="#apply">Start an application<span class="arrow" aria-hidden="true">→</span></a>
-          <a class="more" data-email-link href="mailto:grants@noedu.org">Ask a question first<svg class="chev" aria-hidden="true"><use href="#chev"/></svg></a>
+        <h2 class="close-title">Apply with a repo <span class="mark">that already trains.</span></h2>
+        <div class="close-side">
+          <p>Bring a one-page proposal, the GitHub repo and a rough estimate in GPU-hours. Applications for Cohort 1 open before Spring 2027.</p>
+          <div class="actions">
+            <a class="btn btn-primary" data-apply href="#apply">Start an application<span class="arrow" aria-hidden="true">→</span></a>
+            <a class="more" data-email-link href="mailto:grants@noedu.org">Ask a question first<svg class="chev" aria-hidden="true"><use href="#chev"/></svg></a>
+          </div>
         </div>
       </section>
     </div>
@@ -314,13 +341,17 @@
           <a data-email-link href="mailto:grants@noedu.org"><span data-email>grants@noedu.org</span></a>
         </nav>
       </div>
-      <div class="foot-legal mono">
+      <div class="foot-legal">
         <span>Founded by <a class="inline" data-founder-name href="#">Nandha Saravanan</a>, a high school ML researcher in North Carolina</span>
         <span>501(c)(3) fiscal-sponsored nonprofit · updated <span data-updated>November 2026</span></span>
       </div>
     </div>
   </footer>
 
-  <script defer src="main.js"></script>
+  <script defer src="main.js?v=hero4"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="smooth.js?v=hero4"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="gpu3d.js?v=hero4"></script>
 </body>
 </html>
