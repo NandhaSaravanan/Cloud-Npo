@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Empty, PageHeader } from "@/components/ui";
+import { RepoPicker } from "@/components/repo-picker";
 import { ApplyForm } from "./apply-form";
 
 export const metadata: Metadata = { title: "Apply" };
@@ -43,12 +44,9 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
 
   if (!repo) {
     return (
-      <div className="max-w-xl">
+      <div className="max-w-2xl">
         <PageHeader title="Apply" />
-        <Empty>
-          Choose a repository first on the{" "}
-          <Link href="/onboard" className="link text-ink">GitHub page</Link>.
-        </Empty>
+        <RepoPicker userId={profile.id} username={profile.github_username} />
       </div>
     );
   }
@@ -61,9 +59,19 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
           {cohort.closes_at ? <> / closes <span className="num">{String(cohort.closes_at).slice(0, 10)}</span></> : null}
         </span>
       </PageHeader>
-      <ApplyForm userId={profile.id} repo={repo} />
+      <ApplyForm
+        userId={profile.id}
+        repo={repo}
+        defaults={{
+          full_name: profile.full_name,
+          email: profile.email,
+          github_username: profile.github_username,
+          school: profile.school ?? "",
+          location: profile.country ?? "",
+        }}
+      />
       <p className="mt-6 text-sm text-muted">
-        Wrong repository? <Link href="/onboard" className="link">Choose another</Link>.
+        Wrong repository? <Link href="/apply" className="link">Choose another</Link>.
       </p>
     </div>
   );

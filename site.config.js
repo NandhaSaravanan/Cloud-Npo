@@ -8,7 +8,9 @@ window.SITE = {
   name: "noedu",                 // shown as "noedu." (the period is added by the logo markup)
   domain: "noedu.org",
   email: "grants@noedu.org",
-  applyUrl: "https://app.noedu.org",   // the student portal (portal/ in this repo)
+  // The student portal (portal/ in this repo). When the site is opened from this
+  // computer (localhost), Apply goes to the local portal on port 3000 instead.
+  applyUrl: /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:3000" : "https://app.noedu.org",
   github: "#",
   twitter: "#",
   lastUpdated: "November 2026",

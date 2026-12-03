@@ -24,7 +24,7 @@ export interface Profile {
 
 // Column list readable by `authenticated` (llm_evaluation / eval_error are not granted).
 export const APPLICATION_COLUMNS =
-  "id, student_id, cohort_id, project_title, repo_full_name, repo_url, proposal_path, estimated_gpu_hours, target_hardware, preferred_provider, decision, reviewer_id, reviewer_notes, decision_date, created_at, updated_at";
+  "id, student_id, cohort_id, project_title, repo_full_name, repo_url, proposal_path, estimated_gpu_hours, target_hardware, preferred_provider, decision, reviewer_id, reviewer_notes, decision_date, answers, created_at, updated_at";
 
 export interface Application {
   id: string;
@@ -41,6 +41,7 @@ export interface Application {
   reviewer_id: string | null;
   reviewer_notes: string | null;
   decision_date: string | null;
+  answers: Record<string, string | number>;
   created_at: string;
   updated_at: string;
 }

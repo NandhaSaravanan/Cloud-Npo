@@ -1,8 +1,7 @@
-import Link from "next/link";
+import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { requireRole } from "@/lib/auth";
-import { getGithubToken, listPublicRepos, type GithubRepo } from "@/lib/github";
-import { Empty, ErrorNote, PageHeader } from "@/components/ui";
+import { ErrorNote, PageHeader } from "@/components/ui";
 import { SubmitButton } from "@/components/action-form";
 import { linkGithub } from "./actions";
 
@@ -29,46 +28,5 @@ export default async function OnboardPage({ searchParams }: { searchParams: Prom
     );
   }
 
-  let repos: GithubRepo[] = [];
-  let loadError: string | null = null;
-  try {
-    const token = await getGithubToken(profile.id);
-    repos = await listPublicRepos(profile.github_username, token);
-  } catch (e) {
-    loadError = e instanceof Error ? e.message : "Could not load repositories";
-  }
-
-  return (
-    <div>
-      <PageHeader title="Choose a repository">
-        <span className="text-sm text-muted">
-          Linked as <span className="num text-ink">@{profile.github_username}</span>
-        </span>
-      </PageHeader>
-      <ErrorNote message={error ?? loadError} />
-      <p className="mb-4 text-muted">Public repositories, most recently pushed first. Pick the one your proposal is about.</p>
-      {repos.length === 0 && !loadError ? (
-        <Empty>No public repositories found for @{profile.github_username}. Make the project repository public and reload.</Empty>
-      ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {repos.map((r) => (
-            <li key={r.full_name}>
-              <Link
-                href={`/apply?repo=${encodeURIComponent(r.full_name)}`}
-                className="panel flex h-full flex-col gap-2 p-4 hover:border-muted"
-              >
-                <span className="num text-sm">{r.full_name}</span>
-                <span className="line-clamp-2 flex-1 text-sm text-muted">{r.description ?? "No description"}</span>
-                <span className="flex gap-3 text-xs text-muted">
-                  {r.language ? <span>{r.language}</span> : null}
-                  {r.fork ? <span>fork</span> : null}
-                  <span className="num">pushed {r.pushed_at?.slice(0, 10) ?? "-"}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
+  redirect("/apply");
 }

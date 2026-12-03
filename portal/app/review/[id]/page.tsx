@@ -16,6 +16,7 @@ import {
 import { DateText, DecisionBadge, Empty, Meter, Money, PageHeader, Section, TrancheBadge } from "@/components/ui";
 import { UsageChart } from "@/components/usage-chart";
 import { ActionForm, SubmitButton } from "@/components/action-form";
+import { FINAL_FIELD, SECTIONS } from "@/lib/application-form";
 import { reviewMilestone, updateDecision } from "../actions";
 
 export const metadata: Metadata = { title: "Application" };
@@ -168,6 +169,34 @@ export default async function ReviewDetail({ params }: { params: Promise<{ id: s
           <SubmitButton>Save decision</SubmitButton>
         </ActionForm>
       </div>
+
+      <Section title="Application answers">
+        <div className="space-y-6">
+          {[...SECTIONS, { id: "extra", title: "Other", fields: [FINAL_FIELD] }].map((sec) => {
+            const rows = sec.fields.filter((f) => app.answers?.[f.name] !== undefined);
+            if (rows.length === 0) return null;
+            return (
+              <div key={sec.id} className="panel">
+                <div className="border-b border-line px-4 py-2 text-sm font-semibold">{sec.title}</div>
+                <dl className="divide-y divide-line">
+                  {rows.map((f) => (
+                    <div key={f.name} className="grid gap-1 px-4 py-2.5 text-sm md:grid-cols-[260px_1fr] md:gap-4">
+                      <dt className="text-muted">{f.label}</dt>
+                      <dd className="whitespace-pre-wrap break-words">
+                        {f.kind === "url" ? (
+                          <a href={String(app.answers[f.name])} target="_blank" rel="noreferrer" className="link">{String(app.answers[f.name])}</a>
+                        ) : (
+                          String(app.answers[f.name])
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            );
+          })}
+        </div>
+      </Section>
 
       <Section title="Repository evaluation">
         <EvaluationPanel evaluation={ev?.llm_evaluation ?? null} evaluatedAt={ev?.evaluated_at ?? null} error={ev?.eval_error ?? null} />
