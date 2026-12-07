@@ -16,10 +16,10 @@ export async function RepoPicker({ userId, username }: { userId: string; usernam
 
   return (
     <div>
-      <p className="mb-1 text-sm">
+      <p className="mb-1 text-base">
         Connected as <span className="num">@{username}</span>. Pick the repository this application is about.
       </p>
-      <p className="mb-4 text-xs text-muted">
+      <p className="mb-6 text-sm text-muted">
         noedu can only read public repositories. It has no write access and cannot see private code.
       </p>
       <ErrorNote message={loadError} />
@@ -31,9 +31,9 @@ export async function RepoPicker({ userId, username }: { userId: string; usernam
             <li key={r.full_name}>
               <Link
                 href={`/apply?repo=${encodeURIComponent(r.full_name)}`}
-                className="panel flex h-full flex-col gap-2 p-4 hover:border-muted"
+                className="panel flex h-full flex-col gap-3 p-5 transition hover:border-accent/50 hover:bg-raised"
               >
-                <span className="num text-sm">{r.full_name}</span>
+                <span className="num text-sm text-ink">{r.full_name}</span>
                 <span className="line-clamp-2 flex-1 text-sm text-muted">{r.description ?? "No description"}</span>
                 <span className="flex gap-3 text-xs text-muted">
                   {r.language ? <span>{r.language}</span> : null}

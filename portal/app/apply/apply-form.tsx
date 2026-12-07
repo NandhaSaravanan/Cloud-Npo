@@ -55,7 +55,7 @@ function Question({
         <div className="flex gap-4">
           {opts.map((o) => (
             <label key={o} className="flex items-center gap-1.5 text-sm">
-              <input type="radio" name={f.name} value={o} required={required} checked={value === o} onChange={() => setValue(f.name, o)} />
+              <input className="accent-[#4ade80]" type="radio" name={f.name} value={o} required={required} checked={value === o} onChange={() => setValue(f.name, o)} />
               {o}
             </label>
           ))}
@@ -155,8 +155,8 @@ export function ApplyForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="max-w-2xl space-y-10">
-      <div className="panel p-4 text-sm">
+    <form onSubmit={onSubmit} className="space-y-14">
+      <div className="panel p-5 text-sm">
         <p className="mb-2 font-semibold">Have these ready (about 20 minutes)</p>
         <ul className="list-disc space-y-1 pl-5 text-muted">
           <li>A public GitHub repo with the training loop</li>
@@ -169,16 +169,16 @@ export function ApplyForm({
       <input type="hidden" name="repo_full_name" value={repo} />
 
       {SECTIONS.map((s) => (
-        <section key={s.id} className="space-y-5">
-          <div className="border-b border-line pb-2">
-            <h2 className="text-base font-semibold">{s.title}</h2>
+        <section key={s.id} className="space-y-6">
+          <div className="border-b border-line pb-3">
+            <h2 className="text-lg font-medium lowercase tracking-[-0.02em]">{s.title}</h2>
             {s.intro ? <p className="text-sm text-muted">{s.intro}</p> : null}
           </div>
 
           {s.id === "proof" ? (
             <div>
               <span className="label">Public GitHub repo</span>
-              <p className="num border border-line px-2.5 py-1.5 text-sm">https://github.com/{repo}</p>
+              <p className="num border border-line-strong bg-ground px-3.5 py-3.5 text-sm">https://github.com/{repo}</p>
             </div>
           ) : null}
 
@@ -194,7 +194,7 @@ export function ApplyForm({
               {f.name === "area" ? (
                 <div>
                   <label className="label" htmlFor="proposal">One-page research proposal (PDF, max 5 MB)</label>
-                  <input id="proposal" name="proposal" ref={fileRef} type="file" accept="application/pdf" required className="field file:mr-3 file:border-0 file:bg-line file:px-2 file:py-1 file:text-ink" />
+                  <input id="proposal" name="proposal" ref={fileRef} type="file" accept="application/pdf" required className="field file:mr-3 file:mr-3 file:rounded-[6px] file:border-0 file:bg-line-strong file:px-2.5 file:py-1 file:text-ink" />
                 </div>
               ) : null}
             </div>
@@ -203,13 +203,13 @@ export function ApplyForm({
       ))}
 
       <section className="space-y-4">
-        <div className="border-b border-line pb-2">
-          <h2 className="text-base font-semibold">6. Agreements</h2>
+        <div className="border-b border-line pb-3">
+          <h2 className="text-lg font-medium lowercase tracking-[-0.02em]">6. Agreements</h2>
           <p className="text-sm text-muted">All of these are required to submit.</p>
         </div>
         {AGREEMENTS.map((a, i) => (
           <label key={i} className="flex items-start gap-2.5 text-sm">
-            <input type="checkbox" name={`agree_${i}`} required className="mt-1" />
+            <input type="checkbox" name={`agree_${i}`} required className="mt-1 accent-[#4ade80]" />
             <span>{a}</span>
           </label>
         ))}

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Google_Sans_Flex, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import { getSessionProfile } from "@/lib/auth";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const sans = Google_Sans_Flex({ subsets: ["latin"], variable: "--font-inter" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
 export const metadata: Metadata = {
@@ -24,14 +24,14 @@ async function Nav() {
   links.push({ href: "/impact", label: "Impact" });
 
   return (
-    <header className="border-b border-line">
-      <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
-        <Link href="/" className="font-mono text-sm font-semibold tracking-tight">
-          noedu<span className="text-muted">/portal</span>
+    <header className="sticky top-0 z-20 border-b border-line bg-ground/90 backdrop-blur">
+      <div className="mx-auto flex max-w-5xl items-center gap-8 px-5 py-5">
+        <Link href="/" className="text-base font-medium tracking-tight">
+          noedu<span className="text-accent">.</span><span className="ml-2 font-mono text-xs font-normal text-muted">portal</span>
         </Link>
-        <nav className="flex flex-1 flex-wrap gap-4 text-sm text-muted">
+        <nav className="flex flex-1 flex-wrap gap-5 text-sm lowercase tracking-[0.06em] text-muted">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="hover:text-ink">
+            <Link key={l.href} href={l.href} className="py-1 transition-colors hover:text-ink">
               {l.label}
             </Link>
           ))}
@@ -51,10 +51,10 @@ async function Nav() {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body className="min-h-screen">
         <Nav />
-        <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+        <main className="mx-auto max-w-5xl px-5 py-16">{children}</main>
       </body>
     </html>
   );

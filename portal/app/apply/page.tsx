@@ -11,6 +11,21 @@ export const metadata: Metadata = { title: "Apply" };
 // The submit action schedules the repo evaluation with after(); give it room.
 export const maxDuration = 300;
 
+function Intro({ children }: { children?: React.ReactNode }) {
+  return (
+    <div className="lg:sticky lg:top-28 lg:self-start">
+      <p className="mb-6 text-[11px] uppercase tracking-[0.2em] text-muted">apply · cohort 1</p>
+      <h1 className="mb-6 text-6xl font-medium lowercase leading-[1.02] tracking-[-0.04em]">get your<br />compute.</h1>
+      <p className="mb-4 text-muted">show us the code you already have running.</p>
+      {children}
+    </div>
+  );
+}
+
+function Split({ left, children }: { left: React.ReactNode; children: React.ReactNode }) {
+  return <div className="grid gap-14 lg:grid-cols-[2fr_3fr]">{left}<div>{children}</div></div>;
+}
+
 export default async function ApplyPage({ searchParams }: { searchParams: Promise<{ repo?: string }> }) {
   const profile = await requireRole(["student"]);
   if (!profile.github_username) redirect("/onboard");
@@ -44,21 +59,23 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
 
   if (!repo) {
     return (
-      <div className="max-w-2xl">
-        <PageHeader title="Apply" />
+      <Split left={<Intro><p className="text-sm text-muted">step 1 of 2: pick a repository.</p></Intro>}>
         <RepoPicker userId={profile.id} username={profile.github_username} />
-      </div>
+      </Split>
     );
   }
 
   return (
-    <div>
-      <PageHeader title="Apply">
-        <span className="text-sm text-muted">
-          {cohort.name}
-          {cohort.closes_at ? <> / closes <span className="num">{String(cohort.closes_at).slice(0, 10)}</span></> : null}
-        </span>
-      </PageHeader>
+    <Split
+      left={
+        <Intro>
+          <p className="text-sm text-muted">
+            {cohort.name}
+            {cohort.closes_at ? <> · closes <span className="num text-ink">{String(cohort.closes_at).slice(0, 10)}</span></> : null}
+          </p>
+        </Intro>
+      }
+    >
       <ApplyForm
         userId={profile.id}
         repo={repo}
@@ -73,6 +90,6 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
       <p className="mt-6 text-sm text-muted">
         Wrong repository? <Link href="/apply" className="link">Choose another</Link>.
       </p>
-    </div>
+    </Split>
   );
 }

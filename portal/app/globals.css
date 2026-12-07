@@ -1,14 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ground: #0f100e;
-  --color-panel: #151713;
-  --color-ink: #eceee5;
-  --color-muted: #a8ac9e;
-  --color-line: #2a2e27;
-  --color-accent: #62d98a;
-  --color-danger: #e0806b;
-  --color-warn: #d9c062;
+  --color-ground: #000000;
+  --color-panel: #0a0a0a;
+  --color-raised: #111111;
+  --color-ink: #f4f4f2;
+  --color-muted: #8b8b86;
+  --color-line: #1f1f1f;
+  --color-line-strong: #2a2a2a;
+  --color-accent: #4ade80;
+  --color-accent-hover: #6be698;
+  --color-danger: #f2735f;
+  --color-warn: #e3a33b;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -25,8 +28,9 @@ body {
 
 body {
   font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -52,36 +56,36 @@ textarea {
 
 @layer components {
   .field {
-    @apply w-full border border-line bg-ground px-2.5 py-1.5 text-ink placeholder:text-muted/60 focus:border-muted focus:outline-none;
+    @apply w-full border border-line-strong bg-ground px-3.5 py-3.5 text-ink transition-colors placeholder:text-muted/50 hover:border-muted/50 focus:border-accent focus:outline-none;
   }
   .label {
-    @apply mb-1 block text-xs text-muted;
+    @apply mb-2 block text-[11px] font-normal uppercase tracking-[0.14em] text-muted;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 border border-line px-3 py-1.5 text-sm text-ink hover:border-muted disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-line-strong px-4 text-sm font-medium tracking-wide text-ink transition hover:border-muted/60 hover:bg-raised active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 border border-accent bg-accent px-3 py-1.5 text-sm font-medium text-ground hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-[#1f9a50] bg-accent px-5 text-sm font-medium tracking-wide text-[#04210f] transition hover:bg-accent-hover active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 border border-danger/60 px-3 py-1.5 text-sm text-danger hover:border-danger disabled:opacity-50;
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[8px] border border-danger/60 px-4 text-sm font-medium text-danger transition hover:border-danger hover:bg-danger/10 disabled:opacity-50;
   }
   .panel {
-    @apply border border-line;
+    @apply border border-line bg-panel;
   }
   .table {
     @apply w-full border-collapse text-left text-sm;
   }
   .table th {
-    @apply border-b border-line px-3 py-2 text-xs font-normal text-muted;
+    @apply border-b border-line-strong px-4 py-3 text-[11px] font-normal uppercase tracking-[0.14em] text-muted;
   }
   .table td {
-    @apply border-b border-line px-3 py-2 align-top;
+    @apply border-b border-line px-4 py-3.5 align-top;
   }
   .num {
     @apply font-mono tabular-nums;
   }
   .link {
-    @apply underline decoration-line hover:decoration-muted;
+    @apply underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
   }
 }
